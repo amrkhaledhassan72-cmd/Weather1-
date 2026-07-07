@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style/bootstrap.min.css" />
+    <link rel="stylesheet" href="style/style.css" />
+    <title>Weather</title>
+  </head>
+  <body>
+    <div class="card">
+      <div class="search">
+        <input type="text" placeholder="Enter city name" />
+        <button><img src="images/search.png" /></button>
+      </div>
+
+      <div class="error">
+        <p>Invalid City name</p>
+      </div>
+
+      <div class="weather">
+        <img src="images/default.png" class="weather-icon" alt="" />
+        <h1 class="temp">21°C</h1>
+        <h2 class="city">New York</h2>
+        <div class="details">
+          <div class="col">
+            <img src="images/humidity.png" alt="" />
+            <div>
+              <p class="humidity">50%</p>
+              <p>Humidity</p>
+            </div>
+          </div>
+          <div class="col">
+            <img src="images/wind.png" alt="" />
+            <div>
+              <p class="wind">15 km/h</p>
+              <p>Wind Speed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <body>
+      <!-- Loader -->
+      <div id="loading">
+        <div class="loader"></div>
+      </div>
+
+      <!-- Page Content -->
+      <div id="content" class="hidden"></div>
+
+      <script src="main.js"></script>
+    </body>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,340 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "poppins", sans-serif;
+
+  /* الخلفية */
+  background-image: url("../images/beautiful_waterfall_stream_in_green_trees_forest_background_4k_hd_nature-3840x2160.jpg");
+  background-repeat: no-repeat;
+  background-size: cover; /* تغطي الصفحة كلها */
+  background-position: center; /* توسيط الصورة */
+  background-attachment: fixed; /* ثابتة عند التمرير */
+
+  /* جودة الصورة */
+  image-rendering: auto; /* منع البيكسلة */
+
+  position: relative;
+}
+
+/* Overlay غامق */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* اللون الغامق */
+  z-index: 0; /* تحت كل المحتوى */
+}
+
+/* Card animation on load */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  width: 90%;
+  max-width: 470px;
+  background: linear-gradient(135deg, #00feba, #5b548a);
+  color: #fff;
+  margin: 100px auto 0;
+  border-radius: 20px;
+  padding: 40px 35px;
+  text-align: center;
+  animation: fadeInUp 1s ease forwards;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: scale(1.02);
+}
+.card:active {
+  transform: scale(0.98);
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.search input {
+  border: 0;
+  outline: 0;
+  background-color: #ebfffc;
+  color: #555;
+  padding: 10px 25px;
+  height: 60px;
+  border-radius: 30px;
+  flex: 1;
+  margin-right: 16px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+.search input:focus {
+  box-shadow: 0 0 10px #00feba;
+}
+
+.search button {
+  border: 0;
+  outline: 0;
+  background-color: #ebfffc;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search button:hover {
+  transform: scale(1.1);
+  background-color: #00feba;
+}
+.search button:active {
+  transform: scale(0.95);
+}
+.search button img {
+  width: 16px;
+}
+
+.weather {
+  display: none;
+  position: relative;
+}
+.weather-icon {
+  width: 170px;
+  position: relative;
+  z-index: 2;
+}
+.weather h1 {
+  font-size: 80px;
+  font-weight: 500;
+}
+.weather h2 {
+  font-size: 45px;
+  font-weight: 400;
+  margin-top: -10px;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin-top: 50px;
+}
+.col {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+.col img {
+  width: 40px;
+  margin-right: 10px;
+}
+.humidity,
+.wind {
+  font-size: 28px;
+}
+
+.error {
+  text-align: left;
+  margin-left: 10px;
+  font-size: 14px;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Animations for weather/error */
+@keyframes fadeInWeather {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInError {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Advanced weather animations */
+.weather-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+@keyframes rainDrop {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+@keyframes cloudMove {
+  0% {
+    transform: translateX(-20px);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+  100% {
+    transform: translateX(-20px);
+  }
+}
+.weather-animation .raindrop {
+  position: absolute;
+  width: 3px;
+  height: 10px;
+  background: #00feba;
+  border-radius: 50%;
+  animation: rainDrop 0.8s linear infinite;
+}
+.weather-icon.cloudy {
+  animation: cloudMove 4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
+}
+
+.move-sway {
+  animation: sway 3s ease-in-out infinite;
+}
+
+/* تحريك صورة الطقس يمين وشمال باستمرار */
+.move-sway {
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-15px);
+  }
+  50% {
+    transform: translateX(15px);
+  }
+  100% {
+    transform: translateX(-15px);
+  }
+}
+
+/* اهتزاز الشريط عند الخطأ */
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* رسالة الخطأ باللون الأحمر */
+.error p {
+  color: #ff4c4c;
+  font-weight: bold;
+}
+
+/* Card يتحرك لفوق عند hover */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+.loader {
+  width: 15px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: l5 1s infinite linear alternate;
+}
+@keyframes l5 {
+  0% {
+    box-shadow:
+      20px 0 #000,
+      -20px 0 #0002;
+    background: #000;
+  }
+  33% {
+    box-shadow:
+      20px 0 #000,
+      -20px 0 #0002;
+    background: #0002;
+  }
+  66% {
+    box-shadow:
+      20px 0 #0002,
+      -20px 0 #000;
+    background: #0002;
+  }
+  100% {
+    box-shadow:
+      20px 0 #0002,
+      -20px 0 #000;
+    background: #000;
+  }
+}
+
+/* Loader container */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #fff; /* لون الخلفية */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* إخفاء المحتوى في الأول */
+.hidden {
+  display: none;
+}
